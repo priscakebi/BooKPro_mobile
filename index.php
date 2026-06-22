@@ -4,7 +4,7 @@ session_start();
 // ======================================================
 // UTILISATEUR CONNECTÉ ?
 // ======================================================
-$user = $_SESSION['user'] ?? null;
+$userConnected = isset($_SESSION['user_id']);
 ?>
 
 <!DOCTYPE html>
@@ -16,6 +16,17 @@ $user = $_SESSION['user'] ?? null;
     META
     ====================================================== -->
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="manifest" href="manifest.json">
+
+    <meta name="theme-color" content="#0d6efd">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>BookPro - Réservez un professionnel</title>
@@ -59,12 +70,12 @@ NAVBAR
             <div class="ms-auto d-flex align-items-center gap-3">
 
                 <!-- ACCUEIL -->
-                <a class="nav-link text-white" href="../index.php">
+                <a class="nav-link text-white" href="index.php">
                     Accueil
                 </a>
 
                 <!-- SERVICES -->
-                <a class="nav-link text-white" href="services.php">
+                <a class="nav-link text-white" href="./services/services.php">
                     Services
                 </a>
 
@@ -73,32 +84,36 @@ NAVBAR
                     Devenir Professionnel
                 </a>
 
-                <?php if ($user): ?>
+                <?php if (isset($_SESSION['user_id'])): ?>
+
+                    <?php
+                    // Choix du tableau de bord selon le rôle
+                    if ($_SESSION['role'] == "professionnel") {
+                        $dashboard = "pro/pro-dashboard.php";
+                    } elseif ($_SESSION['role'] == "admin") {
+                        $dashboard = "admin/dashboard.php";
+                    } else {
+                        $dashboard = "user/dashboard.php";
+                    }
+                    ?>
 
                     <!-- MON COMPTE -->
-                    <a class="nav-link text-white"
-                        href="user/dashboard.php">
-
+                    <a class="nav-link text-white" href="<?= $dashboard ?>">
                         <i class="bi bi-person-circle"></i>
-
+                        Mon compte
                     </a>
 
                     <!-- DÉCONNEXION -->
-                    <a class="nav-link text-danger"
-                        href="auth/logout.php">
-
+                    <a class="nav-link text-danger" href="auth/logout.php">
                         <i class="bi bi-box-arrow-right"></i>
-
+                        Déconnexion
                     </a>
 
                 <?php else: ?>
 
                     <!-- CONNEXION -->
-                    <a class="login-btn"
-                        href="auth/login.php">
-
+                    <a class="login-btn" href="auth/login.php">
                         Se connecter
-
                     </a>
 
                 <?php endif; ?>

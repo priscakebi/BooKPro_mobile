@@ -46,7 +46,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         switch ($user["role"]) {
 
             case "admin":
-                header("Location: ../admin/dashboard.php");
+                header("Location: ../admin/admin-dashboard.php");
                 exit();
 
             case "professionnel":

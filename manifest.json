@@ -1,0 +1,21 @@
+{
+  "name": "BookPro",
+  "short_name": "BookPro",
+  "start_url": "/BookPro_mobile/index.php",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0d6efd",
+  "description": "Plateforme de réservation BookPro",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "192x192",
+      "type": "image/svg"
+    },
+    {
+      "src": "icon.svg",
+      "sizes": "512x512",
+      "type": "image/svg"
+    }
+  ]
+}

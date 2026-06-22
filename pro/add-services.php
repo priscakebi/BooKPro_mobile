@@ -7,11 +7,22 @@ if (!isset($_SESSION["user_id"])) {
     exit();
 }
 
+
 // Vérifier que c'est un professionnel
 if ($_SESSION["role"] != "professionnel") {
     header("Location: ../index.php");
     exit();
 }
+// ======================================================
+// USER
+// ======================================================
+$user = [
+    "id" => $_SESSION["user_id"],
+    "nom" => $_SESSION["nom"],
+    "email" => $_SESSION["email"],
+    "role" => $_SESSION["role"]
+];
+
 
 require("../config/database.php");
 
@@ -83,34 +94,65 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 <div class="d-flex">
 
-    <!-- SIDEBAR -->
-    <div class="sidebar p-3">
+    <!-- ======================================================
+SIDEBAR PRO
+====================================================== -->
 
-        <h3 class="text-white mb-4">
-            BookPro Pro
-        </h3>
+        <div class="sidebar p-3">
 
-        <a href="pro-dashboard.php" class="menu">
-            <i class="bi bi-speedometer2"></i>
-            Dashboard
-        </a>
+            <h3 class="text-white mb-4">
+                BookPro
+            </h3>
 
-        <a href="add-services.php" class="menu active">
-            <i class="bi bi-plus-circle"></i>
-            Ajouter un service
-        </a>
+            <!-- USER INFO -->
+            <div class="user-box mb-4">
 
-        <a href="reservations.php" class="menu">
-            <i class="bi bi-calendar-check"></i>
-            Réservations
-        </a>
+                <i class="bi bi-person-circle fs-1 text-white"></i>
 
-        <a href="../auth/logout.php" class="menu text-danger">
-            <i class="bi bi-box-arrow-right"></i>
-            Déconnexion
-        </a>
+                <div class="text-white ms-2">
 
-    </div>
+                    <small>Professionnel</small><br>
+
+                    <strong>
+                        <?= htmlspecialchars($user['nom']) ?>
+                    </strong>
+
+                </div>
+
+            </div>
+
+            <!-- MENU -->
+            <a href="pro-dashboard.php" class="menu active">
+                <i class="bi bi-speedometer2"></i> Dashboard
+            </a>
+
+            <a href="../pro/add-services.php" class="menu">
+                <i class="bi bi-plus-circle"></i> Ajouter service
+            </a>
+
+            <a href="disponibilites.php" class="menu">
+                <i class="bi bi-calendar-week"></i>
+                Disponibilités
+            </a>
+
+            <a href="../pro/gestion-rdv.php" class="menu">
+                <i class="bi bi-calendar-event"></i> Réservations
+            </a>
+
+
+            <a href="../auth/logout.php" class="menu text-danger">
+                <i class="bi bi-box-arrow-right"></i> Déconnexion
+            </a>
+
+            <div class="text-center mt-3">
+
+                <a href="../index.php" class="text-white">
+                    ← Retour à l'accueil
+                </a>
+
+            </div>
+
+        </div>
 
     <!-- CONTENU -->
     <div class="content p-4 w-100">
@@ -191,5 +233,6 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
 </div>
 
+<?php include("../includes/footer.php"); ?>
 </body>
 </html>
